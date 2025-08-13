@@ -1,0 +1,52 @@
+theme = "onedark"
+
+[editor]
+line-number = "relative"
+mouse = false
+auto-completion=true
+auto-save=true
+auto-format=true
+text-width=80
+gutters = ["diff", "diagnostics", "line-numbers", "spacer"]
+soft-wrap.enable = true
+soft-wrap.max-indent-retain=80
+
+[editor.statusline]
+left = ["mode", "spinner", "file-modification-indicator", "read-only-indicator"]
+center = ["file-name"]
+right = ["diagnostics", "register", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
+separator = "│"
+mode.normal = "LOCKED"
+mode.insert = "WORKING"
+mode.select = "VISUAL SEL"
+
+[editor.lsp]
+enable=true
+auto-signature-help=true
+display-messages = true
+
+[editor.indent-guides]
+render = true
+character = "┊"
+skip-levels = 1
+
+[keys.normal]
+C-O = ":open C:\\Users\\Iangr\\AppData\\Roaming\\helix\\config.toml"
+A-s = ":wa"
+A-F = ":format"
+
+# Move line down
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+# Move line up
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+# Copy line down
+
+[keys.select]
+# Move line down
+A-j = ["delete_selection", "paste_after"]
+# Move line up
+A-k = ["delete_selection", "move_line_up", "paste_before"]
+# Copy line down
+
+[keys.insert]
+j = {k = "normal_mode"}
